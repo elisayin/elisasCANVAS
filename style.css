@@ -1,7 +1,145 @@
-html, body {
-  margin: 0;
-  padding: 0;
+:root {
+  --ink: #2c2a28;
+  --pencil: #595450;
+  --rule: #625b5266;
+  --paper: #e4e0da;
+  --paper-texture: url("images/crumpled-paper.jpg");
 }
-canvas {
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #292827;
+}
+
+body {
+  width: min(960px, calc(100% - 24px));
+  min-height: calc(100vh - 36px);
+  margin: 18px auto;
+  padding: clamp(20px, 5vw, 64px);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(105deg, #a39a8e24, transparent 35%, #46413c22),
+    var(--paper-texture);
+  background-size: 100% 100%, 100% auto;
+  background-repeat: no-repeat, repeat-y;
+  box-shadow: 0 2px 6px #0008, 6px 14px 32px #0006;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+header {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px dashed var(--rule);
+}
+
+h1,
+h2,
+h3,
+nav {
+  font-family: "Courier New", monospace;
+}
+
+h1 {
+  width: fit-content;
+  margin: 0;
+  padding-bottom: 0.2em;
+  border-bottom: 2px solid var(--ink);
+  font-size: clamp(2rem, 7vw, 4.4rem);
+  line-height: 1.05;
+  letter-spacing: -0.065em;
+  transform: rotate(-2deg);
+}
+
+header > p {
+  margin: 0.9rem 0;
+  color: var(--pencil);
+  font-style: italic;
+}
+
+nav {
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a:hover,
+a:focus-visible {
+  background-color: #fff8;
+}
+
+#brush-sketch {
+  width: fit-content;
+  max-width: 100%;
+  margin: 2rem auto;
+  padding: clamp(6px, 2vw, 14px);
+  background: #dedad3cc;
+  border: 1px solid var(--rule);
+  box-shadow: 3px 4px 0 #29252235;
+}
+
+#brush-sketch canvas {
   display: block;
+  max-width: 100%;
+  height: auto !important;
+  filter: grayscale(1);
+}
+
+main section {
+  max-width: 68ch;
+  margin: 2.5rem auto 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--rule);
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+}
+
+h3 {
+  margin: 1.75rem 0 0.5rem;
+}
+
+main img {
+  display: block;
+  width: min(100%, 335px);
+  height: auto;
+  margin: 1.5rem auto 2rem;
+  padding: 8px 8px 16px;
+  background: #ebe8e2;
+  box-shadow: 2px 4px 7px #3029214d;
+  filter: grayscale(1);
+}
+.taped-sketch {
+  position: relative;
+  width: min(92%, 335px);
+  margin: 2rem auto 2.5rem;
+  transform: rotate(-2deg);
+}
+
+.taped-sketch img {
+  width: 100%;
+  margin: 0;
+}
+
+.taped-sketch::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: calc(50% - 38px);
+  width: 76px;
+  height: 22px;
+  background: #c7beb2c9;
+  box-shadow: 0 1px 2px #332b272b;
+  transform: rotate(5deg);
+  pointer-events: none;
 }

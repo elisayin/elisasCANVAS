@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Elisa's ROOM</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
@@ -12,19 +13,22 @@
 
     <nav aria-label="Page sections">
       <a href="#about">About</a> |
-      <a href="#journals">Journal</a> |
-      <a href="#DRAWING CORNER">DRAWING CORNER</a>|
+      <a href="#journal">Journal</a> |
+      <a href="#brush-sketch">DRAWING CORNER</a> |
       <a href="#Others">Others</a> |
-      <a href="#gallery">Gallery</a> |
+      <a href="#gallery">Gallery</a>
     </nav>
   </header>
+
   <main>
+    <div id="brush-sketch"></div>
+
     <section id="about">
       <h2>About</h2>
       <p>
         I used to be the kid who could draw, at least I thought so.Then I went to a room full
         of kids who could draw. But I still love drawing, even I no longer knows if I was born to do this. This is a space I left about what it felt
-        like to keep practicing in that room. I am not feeling sad for myself. Efforts do something for me, 
+        like to keep practicing in that room. I am not feeling sad for myself. Efforts do something for me,
         but I miss that time when I can still enjoying paying efforts, expecting for 'perfections'.
       </p>
     </section>
@@ -43,17 +47,14 @@
           My best friend (so far) is a girl that is really good at drawing.
           I also wanted to draw.
           I don't know why, maybe it's because I also love Anime?!?!
-          I know I probably am not be good at this, but I really, really want to try. 
+          I know I probably am not be good at this, but I really, really want to try.
           Just for once!
         </p>
       </article>
 
-        <img src = "images/cube.png" alt = "an image of a simple cube sketch"></img>
-
-      <script src="p5.js"></script>
-    <script src="sketch.js"></script>
-    </body>
-    </html>
+      <figure class="taped-sketch">
+  <img src="images/cube.png" alt="an image of a simple cube sketch">
+</figure>
 
       <article>
         <h3>Week 2: THE Rooms</h3>
@@ -61,15 +62,14 @@
           There were already so many people in the studio who drew
           better than I did. Sometimes the teacher used my drawing
           as an example of what went wrong. I hated hearing my work
-          talked about that way. I don't know if I should keep doing that. 
+          talked about that way. I don't know if I should keep doing that.
           I might not be super great for this.
           Well, but at least to myself, I still can see why drawing is interesting.
           It's just feeling so great to be focused on one thing!
-          
         </p>
       </article>
 
-       <img src = "images/fiona.jpg" alt = "a sketch of a character wip"></img>
+      <img src="images/fiona.jpg" alt="a sketch of a character wip">
 
       <article>
         <h3>Week 3: Another Afternoon</h3>
@@ -83,7 +83,7 @@
       </article>
     </section>
 
-     <img src = "images/Lohan.jpg" alt = "a sketch of a character in jojo"></img>
+    <img src="images/Lohan.jpg" alt="a sketch of a character in jojo">
 
     <section id="exercise">
       <h2>Drawing Exercise</h2>
@@ -102,5 +102,8 @@
       <p>[A short video of an ordinary afternoon at the drawing table.]</p>
     </section>
   </main>
+
+  <script src="p5.js"></script>
+  <script src="sketch.js"></script>
 </body>
 </html>
