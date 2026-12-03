@@ -1,20 +1,85 @@
+
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap");
 
-  body {
-    background: #e4e0da url("images/crumpled-paper.jpg") center top / 100% auto repeat-y;
+  html {
+    position: relative;
+    min-height: 100%;
   }
 
-  body, h1, h2, h3, nav, button {
+  body {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px 48px;
+    background: #e4e0da url("images/crumpled-paper.jpg") center top / 100% auto repeat-y;
+    color: #2c2a28;
+    font-size: 1.35rem;
+    line-height: 1.5;
+  }
+
+  body, h1, h2, h3, nav, button, input, textarea, select {
     font-family: "Caveat", cursive;
   }
 
-  body {
-    font-size: 1.35rem;
+  body > header,
+  body > main {
+    width: 100%;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  body > header {
+    text-align: center;
+  }
+
+  header h1 {
+    margin: 0 auto;
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    line-height: 1.1;
   }
 
   nav {
     font-size: 1.2rem;
+  }
+
+  nav a {
+    color: #51464f;
+  }
+
+  #brush-sketch {
+    max-width: 100%;
+    margin: 2rem auto;
+  }
+
+  #brush-sketch canvas {
+    display: block;
+    max-width: 100%;
+    height: auto !important;
+    margin-inline: auto;
+  }
+
+  body > main > section {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  main img {
+    display: block;
+    width: min(100%, 280px);
+    height: auto;
+    margin: 1.5rem auto;
+  }
+
+  #page-doodles {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 </style>
 
@@ -28,15 +93,14 @@
 </head>
 <body>
   <header>
-    <h1>Elisa's ROom</h1>
-    <p>A weekly journal about...everything!</p>
+    <h1>Elisa's Canvas</h1>
+    <p>Some journal doodle about me learning drawing</p>
 
     <nav aria-label="Page sections">
       <a href="#about">About</a> |
       <a href="#journal">Journal</a> |
-      <a href="#brush-sketch">DRAWING CORNER</a> |
-      <a href="#Others">Others</a> |
-      <a href="#gallery">Gallery</a>
+      <a href="#Try to copy">Try to copy</a> |
+      <a href="#Web ring">Web ring</a> |
     </nav>
   </header>
 
@@ -46,10 +110,19 @@
     <section id="about">
       <h2>About</h2>
       <p>
-        I used to be the kid who could draw, at least I thought so.Then I went to a room full
-        of kids who could draw. But I still love drawing, even I no longer knows if I was born to do this. This is a space I left about what it felt
-        like to keep practicing in that room. I am not feeling sad for myself. Efforts do something for me,
-        but I miss that time when I can still enjoying paying efforts, expecting for 'perfections'.
+        I used to be the kid who was talented in drawing, at least I thought so.
+        Then I went to a room full of kids who could draw. 
+        I was often being compared to others. Others that are talented,
+        others that can draw the same object 100 times better than me.
+        I started off great but, the more I practice, I can feel that,
+        no harder how I try, I just can't be as great as others.
+        I tried, I failed; I wanted to give up, but I convince myself to keep trying.
+        Harder and harder.
+        But this is not a fairy tale, I didn't win or lose. 
+        I stopped walk into the room. But I somehow continued to draw even not in that room.
+        I am not feeling sad for myself. Efforts definitely do something for me,
+        Years later, I start to miss that time when I can still enjoying paying efforts, 
+        expecting for perfection.
       </p>
     </section>
 
@@ -59,25 +132,27 @@
       <article>
         <h3>Week 1: I started DRAWING!</h3>
         <p>
-          I just got in middle school last week! I'm a grown person now!
+          I just got in middle school last week. I'm a grown person now!
           I want to fit in!
           I want to be someone great!
-          But it's not very easy to fit in in a middle school like here. Everyone is so talented.
+          I want to be at least be good at something... something that really makes me 
+          stand out from other people...
           I also want to be a talented kid.
-          My best friend (so far) is a girl that is really good at drawing.
+          My best friend (so far) is really good at drawing.
           I also wanted to draw.
           I don't know why, maybe it's because I also love Anime?!?!
           I know I probably am not be good at this, but I really, really want to try.
           Just for once!
         </p>
       </article>
-
-      <figure class="taped-sketch">
+      <article>
+<h3> Progress of the Week </h3>
   <img src="images/cube.png" alt="an image of a simple cube sketch">
-</figure>
+  </article>
+
 
       <article>
-        <h3>Week 2: THE Rooms</h3>
+        <h3>Week 2: THE Room</h3>
         <p>
           There were already so many people in the studio who drew
           better than I did. Sometimes the teacher used my drawing
@@ -89,6 +164,9 @@
         </p>
       </article>
 
+<article>
+<h3> Progress of the Week </h3>
+  </article>
       <img src="images/fiona.jpg" alt="a sketch of a character wip">
 
       <article>
@@ -103,27 +181,56 @@
       </article>
     </section>
 
+  <article>
+    <h3> Progress of the Week </h3>
+  </article>
     <img src="images/Lohan.jpg" alt="a sketch of a character in jojo">
 
-    <section id="exercise">
-      <h2>Drawing Exercise</h2>
-      <p>Try copying a still life onto a blank sheet of paper.</p>
-      <p>[Drawing exercise goes here.]</p>
+    <article>
+        <h3>Week 4: Progess...?</h3>
+        <p>
+         I forgot the beginning and the end but I just want to say
+         I hate tomatoes because they are just so hard to draw. But never 
+         mind because I'm just typing some random words for testing.
+        </p>
+      </article>
     </section>
 
-    <section id="gallery">
-      <h2>Gallery</h2>
-      <p>[A photo of the studio.]</p>
-      <p>[A still-life drawing from practice.]</p>
+    <article>
+    <h3> Progress of the Week </h3>
+  <img src="images/tomato WIP.jpg" alt="an image of a tomato sketch in progress">
+  </article>
+
+     <article>
+        <h3>Week?: Leaving</h3>
+        <p>
+         This is gonna be the end nooooo I don't really want to leave
+         and I don't have to
+         because just like week 4 I am typing something that looks long
+         enough like a decent paragraph so that we can see how it turns out but
+         anyways
+         Testing testing.
+        </p>
+      </article>
     </section>
 
-    <section id="video">
-      <h2>Video</h2>
-      <p>[A short video of an ordinary afternoon at the drawing table.]</p>
-    </section>
-  </main>
+<article>
+    <h3> Progress of the Week </h3>
+  <img src="images/tomatoes.jpg" alt="an image of tomatoes sketch finished">
+  </article>
 
-  <script src="p5.js"></script>
+ <section id="Try to copy">
+ <h2>Try to Copy!</h2>
+ <script src="p5.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>
+ <p>
+
+ <section id="Web ring">
+ <h2> Web Ring </h2>
+ <article>
+<p>
+My story ends here, but maybe you want to see more stories
+from my classmates...
+
