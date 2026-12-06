@@ -2,242 +2,137 @@
   const mount = document.getElementById("brush-sketch");
   if (!mount) return;
 
-  // 把自己的图片放进 images/studies/。
-  // 图片还没上传时，会自动显示下面的几何体范例。
-  const studies = [
-    { name: "Cube", file: "images/studies/study-01.jpg" },
-    { name: "Sphere", file: "images/studies/study-02.jpg" },
-    { name: "Cylinder", file: "images/studies/study-03.jpg" },
-    { name: "Cone", file: "images/studies/study-04.jpg" },
-    { name: "Pyramid", file: "images/studies/study-05.jpg" }
-  ];
-
   const board = { w: 640, h: 960 };
   const smallPaper = { x: 22, y: 184, w: 130, h: 142 };
-  const largePaper = { x: 204, y: 239, w: 319, h: 283 };
-
-const easel = new Image();
-
-  // 从第一笔开始计时，多少秒后达到最大抖动。
+  const largePaper = { x: 56, y: 216, w: 528, h: 344 };
+  const paperCorner = 42;
   const secondsToMaxDrift = 90;
   const scoreGridSize = 64;
 
+  // 有自己的素描图时，放进 images/studies/。
+  // 图片还没放进去时，会显示内置的几何体。
+  const studies = [
+    {
+      file: "images/studies/study-01.jpg",
+      paths: [
+        [[23, 34], [52, 21], [79, 36], [79, 67], [51, 82], [23, 65], [23, 34]],
+        [[23, 34], [51, 49], [79, 36]],
+        [[51, 49], [51, 82]],
+        [[55, 54], [75, 44]], [[55, 62], [75, 52]], [[55, 70], [75, 60]]
+      ]
+    },
+    {
+      file: "images/studies/study-02.jpg",
+      paths: [
+        [[29, 25], [42, 18], [58, 18], [72, 25], [82, 38], [84, 52],
+         [79, 66], [69, 77], [54, 83], [40, 81], [27, 74], [18, 61],
+         [16, 48], [20, 35], [29, 25]],
+        [[27, 72], [40, 75], [55, 71], [69, 62], [80, 49]],
+        [[34, 77], [49, 77], [64, 71], [76, 62]]
+      ]
+    },
+    {
+      file: "images/studies/study-03.jpg",
+      paths: [
+        [[29, 32], [32, 25], [42, 20], [57, 19], [69, 23], [75, 30],
+         [71, 37], [60, 41], [45, 41], [34, 38], [29, 32]],
+        [[29, 32], [29, 70], [35, 76], [48, 80], [61, 79],
+         [71, 75], [75, 69], [75, 30]],
+        [[64, 43], [64, 75]], [[68, 41], [68, 74]], [[72, 39], [72, 71]]
+      ]
+    },
+    {
+      file: "images/studies/study-04.jpg",
+      paths: [
+        [[49, 17], [20, 69], [25, 75], [38, 80], [55, 82],
+         [71, 78], [80, 71], [49, 17]],
+        [[21, 69], [34, 65], [51, 64], [67, 66], [80, 71]],
+        [[52, 29], [65, 64]], [[54, 40], [69, 65]], [[57, 52], [73, 67]]
+      ]
+    },
+    {
+      file: "images/studies/study-05.jpg",
+      paths: [
+        [[49, 18], [16, 66], [52, 82], [83, 66], [49, 18], [52, 82]],
+        [[53, 35], [67, 74]], [[57, 39], [71, 72]],
+        [[61, 44], [75, 70]], [[65, 50], [78, 68]]
+      ]
+    }
+  ];
+
+  const easel = new Image();
   const ink = document.createElement("canvas");
   ink.width = largePaper.w;
   ink.height = largePaper.h;
   const pencil = ink.getContext("2d");
 
-  const style = document.createElement("style");
-  style.textContent = `
-    #try-to-copy:has(.copy-board) {
-      max-width: 640px;
-    }
-
-    #brush-sketch:has(.copy-board) {
-      width: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
-    }
-
-    #brush-sketch .copy-board {
-      position: relative;
-      color: #322a21;
-      font: 600 clamp(12px, 2.1vw, 22px)/1.15 "Kalam", "Caveat", cursive;
-    }
-
-    #brush-sketch .copy-board canvas {
-      display: block;
-      width: 100% !important;
-      height: auto !important;
-      filter: none;
-      touch-action: none;
-      cursor: crosshair;
-    }
-
-    #brush-sketch .copy-board button {
-      position: absolute;
-      margin: 0;
-      color: inherit;
-      font: inherit;
-      border: 1px solid #796a58;
-      background: #f3e9d6;
-      cursor: pointer;
-    }
-
-    #brush-sketch .copy-board button:disabled {
-      opacity: 0.7;
-      cursor: default;
-    }
-
-    #brush-sketch .copy-board .copy-study {
-      left: 63.125%;
-      top: 23.96%;
-      width: 20.31%;
-      height: 14.79%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 0 2% 1.3%;
-      border-color: transparent;
-      background: transparent;
-    }
-
-    #brush-sketch .copy-study span {
-      display: none;
-}
-    }
-
-    #brush-sketch .copy-board .copy-comments {
-  inset: auto 19.5% 42.9% auto;
-  padding: 0.06em 0.55em;
-  white-space: nowrap;
-}
-
-        #brush-sketch .copy-status {
-      margin: 0.35em 0 0;
-      font-size: clamp(1.15rem, 2vw, 1.5rem);;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-  `;
-  mount.append(style);
-  mount.append(style);
+  Object.assign(mount.style, {
+    width: "100%",
+    maxWidth: "640px",
+    margin: "2rem auto",
+    padding: "0",
+    border: "0",
+    background: "transparent",
+    boxShadow: "none"
+  });
 
   const stage = document.createElement("div");
-  stage.className = "copy-board";
+  stage.style.position = "relative";
 
+  // 整张小纸都是按钮。按钮有可读名称，但纸上没有文字。
   const rollButton = document.createElement("button");
   rollButton.type = "button";
   rollButton.setAttribute("aria-label", "Roll a study");
-  rollButton.className = "copy-study";
-
-  const rollLabel = document.createElement("span");
-  rollLabel.textContent = "Roll a study";
-  rollButton.append(rollLabel);
+  Object.assign(rollButton.style, {
+    position: "absolute",
+    left: `${smallPaper.x / board.w * 100}%`,
+    top: `${smallPaper.y / board.h * 100}%`,
+    width: `${smallPaper.w / board.w * 100}%`,
+    height: `${smallPaper.h / board.h * 100}%`,
+    margin: "0",
+    padding: "0",
+    background: "transparent",
+    border: "0",
+    cursor: "pointer",
+    zIndex: "2"
+  });
 
   const commentsButton = document.createElement("button");
   commentsButton.type = "button";
-  commentsButton.className = "copy-comments";
   commentsButton.textContent = "Comments?";
   commentsButton.disabled = true;
+  Object.assign(commentsButton.style, {
+    position: "absolute",
+    left: `${536 / board.w * 100}%`,
+    top: `${591 / board.h * 100}%`,
+    transform: "translate(-100%, -100%)",
+    margin: "0",
+    padding: "0.06em 0.55em",
+    whiteSpace: "nowrap",
+    fontSize: "clamp(12px, 2.5vw, 20px)",
+    color: "#322a21",
+    background: "#f3e9d6",
+    border: "1px solid #796a58",
+    cursor: "pointer",
+    zIndex: "2"
+  });
 
-  stage.style.position = "relative";
-
-Object.assign(rollButton.style, {
-  position: "absolute",
-  inset: `${smallPaper.y / board.h * 100}% auto auto ${smallPaper.x / board.w * 100}%`,
-  width: `${smallPaper.w / board.w * 100}%`,
-  height: `${smallPaper.h / board.h * 100}%`
-});
-
-rollLabel.hidden = true;
-rollButton.setAttribute("aria-label", "Roll a study");
-
-Object.assign(commentsButton.style, {
-  position: "absolute",
-  inset: `${591 / board.h * 100}% auto auto ${536 / board.w * 100}%`,
-  transform: "translate(-100%, -100%)",
-  whiteSpace: "nowrap",
-  margin: "0",
-  zIndex: "2"
-});
   const status = document.createElement("p");
-  status.className = "copy-status";
   status.setAttribute("role", "status");
   status.textContent = "Click the small sheet to roll a study.";
+  status.style.margin = "0.35em 0 0";
+  status.style.fontSize = "clamp(1.15rem, 2vw, 1.5rem)";
 
   mount.append(stage, status);
 
   let previewIndex = 0;
   let selectedStudy = null;
-  let firstStrokeTime = null;
   let activeStroke = null;
+  let firstStrokeTime = null;
   let movementIndex = 0;
   let inkLength = 0;
 
-  function drawPath(ctx, points) {
-    ctx.beginPath();
-    ctx.moveTo(...points[0]);
-
-    for (const point of points.slice(1)) {
-      ctx.lineTo(...point);
-    }
-
-    ctx.stroke();
-  }
-
-  function drawFallback(ctx, index) {
-    switch (index) {
-      case 0:
-        drawPath(ctx, [
-          [23, 34], [52, 21], [79, 36], [79, 67],
-          [51, 82], [23, 65], [23, 34], [51, 49],
-          [79, 36]
-        ]);
-        drawPath(ctx, [[51, 49], [51, 82]]);
-        for (let y = 53; y <= 74; y += 7) {
-          drawPath(ctx, [[55, y], [75, y - 10]]);
-        }
-        break;
-
-      case 1:
-        ctx.beginPath();
-        ctx.arc(50, 50, 32, 0, Math.PI * 2);
-        ctx.stroke();
-        for (let y = 0; y < 3; y += 1) {
-          const inset = y * 5;
-          ctx.beginPath();
-          ctx.moveTo(25 + inset, 68 + y * 4);
-          ctx.quadraticCurveTo(52, 85, 78 - inset, 52 + y * 8);
-          ctx.stroke();
-        }
-        break;
-
-      case 2:
-        ctx.beginPath();
-        ctx.ellipse(50, 29, 22, 10, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(28, 29);
-        ctx.lineTo(28, 69);
-        ctx.bezierCurveTo(28, 83, 72, 83, 72, 69);
-        ctx.lineTo(72, 29);
-        ctx.stroke();
-        for (let x = 61; x <= 69; x += 4) {
-          drawPath(ctx, [[x, 41], [x, 75]]);
-        }
-        break;
-
-      case 3:
-        ctx.beginPath();
-        ctx.moveTo(50, 18);
-        ctx.lineTo(21, 69);
-        ctx.bezierCurveTo(11, 84, 89, 84, 79, 69);
-        ctx.closePath();
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(21, 69);
-        ctx.quadraticCurveTo(50, 62, 79, 69);
-        ctx.stroke();
-        drawPath(ctx, [[53, 32], [66, 66]]);
-        drawPath(ctx, [[55, 44], [63, 68]]);
-        break;
-
-      case 4:
-        drawPath(ctx, [
-          [49, 18], [16, 66], [52, 82], [83, 66],
-          [49, 18], [52, 82]
-        ]);
-        for (let x = 54; x <= 66; x += 4) {
-          drawPath(ctx, [[x, 33 + (x - 54) * 2], [x + 11, 77 - (x - 54)]]);
-        }
-        break;
-    }
-  }
-
-  function drawReference(ctx, study, index, x, y, w, h) {
+  function drawReference(ctx, study, x, y, w, h) {
     if (study.image) {
       const scale = Math.min(w / study.image.width, h / study.image.height);
       const imageWidth = study.image.width * scale;
@@ -261,72 +156,90 @@ Object.assign(commentsButton.style, {
     ctx.lineWidth = 0.95;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    drawFallback(ctx, index);
+
+    for (const [start, ...points] of study.paths) {
+      ctx.beginPath();
+      ctx.moveTo(...start);
+      for (const point of points) ctx.lineTo(...point);
+      ctx.stroke();
+    }
+
     ctx.restore();
   }
 
-  function drawPaper(ctx, paper, color) {
+  function drawStudySheet(ctx) {
+    const { x, y, w, h } = smallPaper;
+
     ctx.save();
-    ctx.shadowColor = "#38291969";
-    ctx.shadowBlur = 10;
-    ctx.shadowOffsetY = 4;
-    ctx.fillStyle = color;
-    ctx.fillRect(paper.x, paper.y, paper.w, paper.h);
+    ctx.shadowColor = "#38291955";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 3;
+    ctx.fillStyle = "#f5eddd";
+    ctx.fillRect(x, y, w, h);
     ctx.restore();
 
-    const clipX = paper.x + paper.w / 2 - 31;
-    const metal = ctx.createLinearGradient(0, paper.y - 12, 0, paper.y + 12);
+    const clipX = x + w / 2 - 31;
+    const metal = ctx.createLinearGradient(0, y - 12, 0, y + 9);
     metal.addColorStop(0, "#504d45");
     metal.addColorStop(0.44, "#b5b1a7");
     metal.addColorStop(1, "#5f5b52");
 
     ctx.fillStyle = metal;
-    ctx.fillRect(clipX, paper.y - 12, 62, 21);
+    ctx.fillRect(clipX, y - 12, 62, 21);
     ctx.fillStyle = "#d8d2c5";
-    ctx.fillRect(clipX + 9, paper.y - 7, 44, 2);
+    ctx.fillRect(clipX + 9, y - 7, 44, 2);
+
+    drawReference(
+      ctx,
+      selectedStudy ?? studies[previewIndex],
+      x + 8,
+      y + 12,
+      w - 16,
+      h - 24
+    );
   }
 
-    function renderBoard(ctx) {
-  ctx.clearRect(0, 0, board.w, board.h);
+  function renderBoard(ctx) {
+    ctx.clearRect(0, 0, board.w, board.h);
 
-  // 先画画架，按原图比例等比放大。
-  if (easel.naturalWidth) {
-    const imageWidth = 620;
-    const imageHeight = imageWidth * easel.naturalHeight / easel.naturalWidth;
-    ctx.drawImage(easel, 10, 64, imageWidth, imageHeight);
+    if (easel.naturalWidth) {
+      const imageWidth = 620;
+      const imageHeight = imageWidth * easel.naturalHeight / easel.naturalWidth;
+      ctx.drawImage(easel, 10, 64, imageWidth, imageHeight);
+    }
+
+    // 四角内收，避免笔迹盖住蓝胶带。
+    const { x, y, w, h } = largePaper;
+    const c = paperCorner;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x + c, y);
+    ctx.lineTo(x + w - c, y);
+    ctx.lineTo(x + w, y + c);
+    ctx.lineTo(x + w, y + h - c);
+    ctx.lineTo(x + w - c, y + h);
+    ctx.lineTo(x + c, y + h);
+    ctx.lineTo(x, y + h - c);
+    ctx.lineTo(x, y + c);
+    ctx.closePath();
+    ctx.clip();
+    ctx.drawImage(ink, x, y);
+    ctx.restore();
+
+    drawStudySheet(ctx);
   }
-
-  // 再把独立的小纸夹到画板左上角。
-  drawPaper(ctx, smallPaper, "#f5eddd");
-
-  const previewWidth = smallPaper.w - 16;
-  const previewHeight = smallPaper.h - 48;
-
-  drawReference(
-    ctx,
-    selectedStudy ?? studies[previewIndex],
-    previewIndex,
-    smallPaper.x + 8,
-    smallPaper.y + 10,
-    previewWidth,
-    previewHeight
-  );
-
-  // 笔迹叠在原图白纸上，位于小纸右边。
-  ctx.drawImage(ink, largePaper.x, largePaper.y);
-}
 
   function clearDrawing() {
     pencil.clearRect(0, 0, ink.width, ink.height);
-    firstStrokeTime = null;
     activeStroke = null;
+    firstStrokeTime = null;
     movementIndex = 0;
     inkLength = 0;
-    status.textContent =
-      `Copy the study onto the large sheet. Double-click the sheet to start over.`;
+    status.textContent = "Copy the study. Double-click the large sheet to start over.";
   }
 
-  function makeScoreGrid(source, isReference) {
+  function makeScoreGrid(source, cutoff) {
     const grid = document.createElement("canvas");
     grid.width = scoreGridSize;
     grid.height = scoreGridSize;
@@ -337,23 +250,24 @@ Object.assign(commentsButton.style, {
     ctx.drawImage(source, 0, 0, grid.width, grid.height);
 
     const pixels = ctx.getImageData(0, 0, grid.width, grid.height).data;
-    const values = [];
+    const darkness = [];
 
     for (let i = 0; i < pixels.length; i += 4) {
-      values.push(255 - (
-        0.2126 * pixels[i] + 0.7152 * pixels[i + 1] + 0.0722 * pixels[i + 2]
+      darkness.push(255 - (
+        0.2126 * pixels[i] +
+        0.7152 * pixels[i + 1] +
+        0.0722 * pixels[i + 2]
       ));
     }
 
-    const sorted = [...values].sort((a, b) => a - b);
+    const sorted = [...darkness].sort((a, b) => a - b);
     const background = sorted[Math.floor(sorted.length * 0.17)];
     const contrast = Math.max(
       20,
       sorted[Math.floor(sorted.length * 0.96)] - background
     );
-    const cutoff = isReference ? 0.27 : 0.21;
 
-    return values.map((value) => {
+    return darkness.map((value) => {
       const strength = (value - background) / contrast;
       return strength > cutoff ? Math.min(1, strength) : 0;
     });
@@ -364,28 +278,26 @@ Object.assign(commentsButton.style, {
     let total = 0;
     let overlap = 0;
 
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
+    for (let y = 0; y < size; y += 1) {
+      for (let x = 0; x < size; x += 1) {
         const weight = source[y * size + x];
         if (!weight) continue;
 
         total += weight;
-        let bestMatch = 0;
+        let best = 0;
 
-        for (let dy = -2; dy <= 2; dy++) {
-          for (let dx = -2; dx <= 2; dx++) {
+        for (let dy = -2; dy <= 2; dy += 1) {
+          for (let dx = -2; dx <= 2; dx += 1) {
             const tx = x + dx;
             const ty = y + dy;
-            if (tx < 0 || ty < 0 || tx >= size || ty >= size) continue;
-
+            if (tx < 0 || tx >= size || ty < 0 || ty >= size) continue;
             if (target[ty * size + tx]) {
-              const match = 1 - Math.hypot(dx, dy) * 0.23;
-              bestMatch = Math.max(bestMatch, match);
+              best = Math.max(best, 1 - Math.hypot(dx, dy) * 0.23);
             }
           }
         }
 
-        overlap += weight * bestMatch;
+        overlap += weight * best;
       }
     }
 
@@ -394,34 +306,45 @@ Object.assign(commentsButton.style, {
 
   function getSimilarity() {
     const reference = document.createElement("canvas");
-    reference.width = largePaper.w;
-    reference.height = largePaper.h;
+    reference.width = ink.width;
+    reference.height = ink.height;
 
     drawReference(
       reference.getContext("2d"),
       selectedStudy,
-      previewIndex,
       0, 0, reference.width, reference.height
     );
 
-    const expected = makeScoreGrid(reference, true);
-    const actual = makeScoreGrid(ink, false);
+    const expected = makeScoreGrid(reference, 0.27);
+    const actual = makeScoreGrid(ink, 0.21);
     const precision = measureOverlap(actual, expected);
     const coverage = measureOverlap(expected, actual);
 
     if (!precision || !coverage) return 0;
-    return Math.round(100 * (2 * precision * coverage) / (precision + coverage));
+    return Math.round(100 * 2 * precision * coverage / (precision + coverage));
   }
 
   new p5((p) => {
     p.setup = () => {
       p.pixelDensity(1);
       const canvas = p.createCanvas(board.w, board.h).elt;
-      canvas.setAttribute("aria-label", "Drawing board with two sheets of paper");
+
+      Object.assign(canvas.style, {
+        display: "block",
+        width: "100%",
+        height: "auto",
+        margin: "0",
+        filter: "none",
+        touchAction: "none",
+        cursor: "crosshair"
+      });
+
+      canvas.setAttribute("aria-label", "Drawing board");
       stage.append(canvas, rollButton, commentsButton);
       p.noLoop();
+
       easel.onload = () => p.redraw();
-easel.src = "images/canvas.png";
+      easel.src = "images/canvas.png";
 
       for (const study of studies) {
         const image = new Image();
@@ -433,9 +356,8 @@ easel.src = "images/canvas.png";
       }
 
       rollButton.addEventListener("click", () => {
-        const previousIndex = previewIndex;
         const nextIndex = studies.length > 1
-          ? (previousIndex + 1 + Math.floor(Math.random() * (studies.length - 1))) %
+          ? (previewIndex + 1 + Math.floor(Math.random() * (studies.length - 1))) %
             studies.length
           : 0;
 
@@ -443,7 +365,6 @@ easel.src = "images/canvas.png";
         activeStroke = null;
         rollButton.disabled = true;
         commentsButton.disabled = true;
-        rollLabel.textContent = "Rolling…";
 
         const spin = setInterval(() => {
           previewIndex = (previewIndex + 1) % studies.length;
@@ -457,7 +378,6 @@ easel.src = "images/canvas.png";
           clearDrawing();
           rollButton.disabled = false;
           commentsButton.disabled = false;
-          rollLabel.textContent = "Roll another study";
           p.redraw();
         }, 580);
       });
@@ -469,15 +389,11 @@ easel.src = "images/canvas.png";
         }
 
         const score = getSimilarity();
+        const comment = score >= 68
+          ? "Nice try, but not good enough."
+          : "How about putting in some effort?";
 
-const comment = score >= 68
-  ? "Nice try, but not good enough."
-  : "How about putting in some effort?";
-
-status.textContent = `${score}% · ${comment}`
-            
-
-        status.textContent = `Similarity ${score}% · ${comment}`;
+        status.textContent = `${score}% · ${comment}`;
       });
 
       function paperPoint(event) {
@@ -489,9 +405,22 @@ status.textContent = `${score}% · ${comment}`
         };
       }
 
-      function onPaper(point) {
-        return point.x >= 0 && point.x < largePaper.w &&
-          point.y >= 0 && point.y < largePaper.h;
+      function onPaper({ x, y }) {
+        const { w, h } = largePaper;
+        if (x < 0 || x >= w || y < 0 || y >= h) return false;
+
+        const edgeX = Math.min(x, w - x);
+        const edgeY = Math.min(y, h - y);
+        if (edgeX + edgeY < paperCorner) return false;
+
+        const boardX = x + largePaper.x;
+        const boardY = y + largePaper.y;
+
+        const onStudy =
+          boardX >= smallPaper.x && boardX < smallPaper.x + smallPaper.w &&
+          boardY >= smallPaper.y && boardY < smallPaper.y + smallPaper.h;
+
+        return !onStudy;
       }
 
       function distort(point) {
@@ -499,7 +428,7 @@ status.textContent = `${score}% · ${comment}`
         const strength = Math.min(1, elapsed / secondsToMaxDrift) ** 1.3;
         const time = elapsed * 0.39;
         const movement = movementIndex * 0.31;
-        movementIndex++;
+        movementIndex += 1;
 
         return {
           x: point.x + strength * (
@@ -522,7 +451,7 @@ status.textContent = `${score}% · ${comment}`
       });
 
       canvas.addEventListener("pointermove", (event) => {
-        if (event.pointerId !== activeStroke?.id) return;
+        if (!activeStroke || event.pointerId !== activeStroke.id) return;
 
         const point = paperPoint(event);
         const previous = activeStroke.input;
@@ -537,19 +466,25 @@ status.textContent = `${score}% · ${comment}`
         }
 
         if (firstStrokeTime === null) firstStrokeTime = performance.now();
-        const output = distort(point);
 
         if (onPaper(previous)) {
           const start = activeStroke.output ?? distort(previous);
+          const end = distort(point);
+
           pencil.strokeStyle = "rgba(52, 46, 41, 0.85)";
           pencil.lineWidth = 2.8;
           pencil.lineCap = "round";
-          drawPath(pencil, [[start.x, start.y], [output.x, output.y]]);
-          inkLength += distance;
-          p.redraw();
-        }
+          pencil.beginPath();
+          pencil.moveTo(start.x, start.y);
+          pencil.lineTo(end.x, end.y);
+          pencil.stroke();
 
-        activeStroke.output = output;
+          inkLength += distance;
+          activeStroke.output = end;
+          p.redraw();
+        } else {
+          activeStroke.output = distort(point);
+        }
       });
 
       function releaseStroke(event) {
@@ -561,10 +496,9 @@ status.textContent = `${score}% · ${comment}`
       canvas.addEventListener("lostpointercapture", releaseStroke);
 
       canvas.addEventListener("dblclick", (event) => {
-        if (selectedStudy && onPaper(paperPoint(event))) {
-          clearDrawing();
-          p.redraw();
-        }
+        if (!selectedStudy || !onPaper(paperPoint(event))) return;
+        clearDrawing();
+        p.redraw();
       });
     };
 
