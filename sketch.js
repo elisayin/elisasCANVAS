@@ -12,9 +12,11 @@
     { name: "Pyramid", file: "images/studies/study-05.jpg" }
   ];
 
-  const board = { w: 960, h: 500 };
-  const smallPaper = { x: 32, y: 45, w: 232, h: 297 };
-  const largePaper = { x: 287, y: 45, w: 641, h: 407 };
+  const board = { w: 640, h: 960 };
+  const smallPaper = { x: 22, y: 184, w: 130, h: 142 };
+  const largePaper = { x: 204, y: 239, w: 319, h: 283 };
+
+const easel = new Image();
 
   // 从第一笔开始计时，多少秒后达到最大抖动。
   const secondsToMaxDrift = 90;
@@ -28,7 +30,7 @@
   const style = document.createElement("style");
   style.textContent = `
     #try-to-copy:has(.copy-board) {
-      max-width: 960px;
+      max-width: 640px;
     }
 
     #brush-sketch:has(.copy-board) {
@@ -70,10 +72,10 @@
     }
 
     #brush-sketch .copy-board .copy-study {
-      left: 3.33%;
-      top: 9%;
-      width: 24.17%;
-      height: 59.4%;
+      left: 63.125%;
+      top: 23.96%;
+      width: 20.31%;
+      height: 14.79%;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -83,15 +85,15 @@
     }
 
     #brush-sketch .copy-study span {
-      background: #f5eddd;
-      border-bottom: 1px solid #8b7c69;
+      display: none;
+}
     }
 
-    #brush-sketch .copy-comments {
-      right: 3.33%;
-      bottom: 3.6%;
-      padding: 0.06em 0.55em;
-    }
+    #brush-sketch .copy-board .copy-comments {
+  inset: auto 19.5% 42.9% auto;
+  padding: 0.06em 0.55em;
+  white-space: nowrap;
+}
 
         #brush-sketch .copy-status {
       margin: 0.35em 0 0;
@@ -108,6 +110,7 @@
 
   const rollButton = document.createElement("button");
   rollButton.type = "button";
+  rollButton.setAttribute("aria-label", "Roll a study");
   rollButton.className = "copy-study";
 
   const rollLabel = document.createElement("span");
@@ -120,6 +123,26 @@
   commentsButton.textContent = "Comments?";
   commentsButton.disabled = true;
 
+  stage.style.position = "relative";
+
+Object.assign(rollButton.style, {
+  position: "absolute",
+  inset: `${smallPaper.y / board.h * 100}% auto auto ${smallPaper.x / board.w * 100}%`,
+  width: `${smallPaper.w / board.w * 100}%`,
+  height: `${smallPaper.h / board.h * 100}%`
+});
+
+rollLabel.hidden = true;
+rollButton.setAttribute("aria-label", "Roll a study");
+
+Object.assign(commentsButton.style, {
+  position: "absolute",
+  inset: `${591 / board.h * 100}% auto auto ${536 / board.w * 100}%`,
+  transform: "translate(-100%, -100%)",
+  whiteSpace: "nowrap",
+  margin: "0",
+  zIndex: "2"
+});
   const status = document.createElement("p");
   status.className = "copy-status";
   status.setAttribute("role", "status");
@@ -263,47 +286,35 @@
     ctx.fillRect(clipX + 9, paper.y - 7, 44, 2);
   }
 
-  function renderBoard(ctx) {
-    const wood = ctx.createLinearGradient(0, 0, board.w, board.h);
-    wood.addColorStop(0, "#baa17d");
-    wood.addColorStop(1, "#99805e");
+    function renderBoard(ctx) {
+  ctx.clearRect(0, 0, board.w, board.h);
 
-    ctx.fillStyle = wood;
-    ctx.fillRect(0, 0, board.w, board.h);
-    ctx.lineWidth = 1;
-
-    ctx.strokeStyle = "#6d513518";
-    for (let y = 11; y < board.h; y += 16) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.bezierCurveTo(260, y - 14, 650, y + 10, board.w, y - 3);
-      ctx.stroke();
-    }
-
-    ctx.strokeStyle = "#6f5a3f";
-    ctx.strokeRect(0.5, 0.5, board.w - 1, board.h - 1);
-
-    drawPaper(ctx, smallPaper, "#f5eddd");
-    drawPaper(ctx, largePaper, "#fffcf2");
-
-    // 小纸上的取景框和大纸使用同样的长宽比。
-    const w = smallPaper.w - 24;
-    const h = w * largePaper.h / largePaper.w;
-    const x = smallPaper.x + 12;
-    const y = smallPaper.y + (smallPaper.h - h) / 2 - 8;
-
-    ctx.strokeStyle = "#b8aa96";
-    ctx.strokeRect(x, y, w, h);
-
-    drawReference(
-      ctx,
-      selectedStudy ?? studies[previewIndex],
-      previewIndex,
-      x, y, w, h
-    );
-
-    ctx.drawImage(ink, largePaper.x, largePaper.y);
+  // 先画画架，按原图比例等比放大。
+  if (easel.naturalWidth) {
+    const imageWidth = 620;
+    const imageHeight = imageWidth * easel.naturalHeight / easel.naturalWidth;
+    ctx.drawImage(easel, 10, 64, imageWidth, imageHeight);
   }
+
+  // 再把独立的小纸夹到画板左上角。
+  drawPaper(ctx, smallPaper, "#f5eddd");
+
+  const previewWidth = smallPaper.w - 16;
+  const previewHeight = smallPaper.h - 48;
+
+  drawReference(
+    ctx,
+    selectedStudy ?? studies[previewIndex],
+    previewIndex,
+    smallPaper.x + 8,
+    smallPaper.y + 10,
+    previewWidth,
+    previewHeight
+  );
+
+  // 笔迹叠在原图白纸上，位于小纸右边。
+  ctx.drawImage(ink, largePaper.x, largePaper.y);
+}
 
   function clearDrawing() {
     pencil.clearRect(0, 0, ink.width, ink.height);
@@ -409,6 +420,8 @@
       canvas.setAttribute("aria-label", "Drawing board with two sheets of paper");
       stage.append(canvas, rollButton, commentsButton);
       p.noLoop();
+      easel.onload = () => p.redraw();
+easel.src = "images/canvas.png";
 
       for (const study of studies) {
         const image = new Image();
