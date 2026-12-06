@@ -4,15 +4,23 @@
   --rule: #625b5266;
   --paper: #e4e0da;
   --paper-texture: url("images/crumpled-paper.jpg");
+
+  line-height: 1.65;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(105deg, #a39a8e24, transparent 35%, #46413c22),
+    var(--paper-texture);
+  background-size: 100% 100%, cover;
+background-repeat: no-repeat, no-repeat;
+background-position: center, center;
+background-attachment: fixed, fixed;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  background: #292827;
-}
+
 
 body {
   width: min(960px, calc(100% - 24px));
@@ -20,28 +28,32 @@ body {
   margin: 18px auto;
   padding: clamp(20px, 5vw, 64px);
   color: var(--ink);
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(105deg, #a39a8e24, transparent 35%, #46413c22),
-    var(--paper-texture);
-  background-size: 100% 100%, 100% auto;
-  background-repeat: no-repeat, repeat-y;
-  box-shadow: 0 2px 6px #0008, 6px 14px 32px #0006;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 1.05rem;
-  line-height: 1.65;
 }
 
-header {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px dashed var(--rule);
+body,
+h1,
+h2,
+h3,
+nav,
+button,
+input,
+textarea,
+select {
+  font-family: "Kalam", cursive;
+}
+
+body {
+  color: #49433f;
+  font-weight: 400;
 }
 
 h1,
 h2,
-h3,
-nav {
-  font-family: "Courier New", monospace;
+h3 {
+  font-weight: 700;
+  letter-spacing: normal;
 }
 
 h1 {
@@ -142,4 +154,13 @@ main img {
   box-shadow: 0 1px 2px #332b272b;
   transform: rotate(5deg);
   pointer-events: none;
+}
+
+#page-doodles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
 }

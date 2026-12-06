@@ -1,6 +1,6 @@
 
 <style>
-  @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&display=swap");
+  @import url("https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap");
 
   html {
     position: relative;
@@ -105,7 +105,6 @@
   </header>
 
   <main>
-    <div id="brush-sketch"></div>
 
     <section id="about">
       <h2>About</h2>
@@ -222,13 +221,17 @@
   <img src="images/tomatoes.jpg" alt="an image of tomatoes sketch finished">
   </article>
 
- <section id="Try to copy">
- <h2>Try to Copy!</h2>
- <script src="p5.js"></script>
+  <section id="try-to-copy">
+      <h2>Try to Copy!</h2>
+      <div id="brush-sketch"></div>
+    </section>
+  </main>
+
+  <script src="p5.js"></script>
   <script src="sketch.js"></script>
 </body>
 </html>
- <p>
+<p>
 
  <section id="Web ring">
  <h2> Web Ring </h2>
@@ -236,4 +239,114 @@
 <p>
 My story ends here, but maybe you want to see more stories
 from my classmates...
+
+<canvas id="page-doodles" aria-hidden="true"></canvas>
+
+<script>
+  (() => {
+    const canvas = document.getElementById("page-doodles");
+    const ctx = canvas.getContext("2d");
+    const strokes = [];
+    const colors = [
+  "#d64545", // 红
+  "#e77c30", // 橙
+  "#d8ad25", // 黄
+  "#499951", // 绿
+  "#219ca4", // 青
+  "#426cc4", // 蓝
+  "#894eb5", // 紫
+  "#222222"  // 黑
+];
+    let activeStroke = null;
+    let needsRender = false;
+
+    function render() {
+      needsRender = false;
+
+      const scale = window.devicePixelRatio || 1;
+      const width = Math.round(canvas.clientWidth * scale);
+      const height = Math.round(canvas.clientHeight * scale);
+
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+      }
+
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      ctx.translate(-window.scrollX, -window.scrollY);
+
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      for (const { points, color } of strokes) {
+  if (points.length < 2) continue;
+  ctx.strokeStyle = color;
+
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+
+        for (const point of points.slice(1)) {
+          ctx.lineTo(point.x, point.y);
+        }
+
+        ctx.stroke();
+      }
+    }
+
+    function requestRender() {
+      if (needsRender) return;
+      needsRender = true;
+      requestAnimationFrame(render);
+    }
+
+    window.addEventListener("pointerdown", (event) => {
+      if (
+        activeStroke ||
+        event.button !== 0 ||
+        event.pointerType === "touch" ||
+        event.target.closest(
+          "#brush-sketch, a, button, input, textarea, select, [contenteditable]"
+        )
+      ) return;
+
+      activeStroke = {
+  pointerId: event.pointerId,
+  color: colors[strokes.length % colors.length],
+  points: [{ x: event.pageX, y: event.pageY }]
+};
+
+      strokes.push(activeStroke);
+    });
+
+    window.addEventListener("pointermove", (event) => {
+      if (event.pointerId !== activeStroke?.pointerId) return;
+
+      activeStroke.points.push({ x: event.pageX, y: event.pageY });
+      requestRender();
+    });
+
+    function finishStroke(event) {
+      if (event.pointerId !== activeStroke?.pointerId) return;
+
+      if (activeStroke.points.length === 1) strokes.pop();
+      activeStroke = null;
+    }
+
+    window.addEventListener("pointerup", finishStroke);
+    window.addEventListener("pointercancel", finishStroke);
+    window.addEventListener("blur", () => { activeStroke = null; });
+    window.addEventListener("scroll", requestRender, { passive: true });
+    window.addEventListener("resize", requestRender);
+
+    for (const eventName of ["selectstart", "dragstart"]) {
+      document.addEventListener(eventName, (event) => {
+        if (activeStroke) event.preventDefault();
+      });
+    }
+
+    requestRender();
+  })();
+</script>
 
