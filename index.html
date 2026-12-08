@@ -1,480 +1,60 @@
 
-<style>
-  @import url("https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap");
-
-  html {
-    position: relative;
-    min-height: 100%;
-  }
-
-  body {
-    box-sizing: border-box;
-    width: 100%;
-    max-width: none;
-    min-height: 100vh;
-    margin: 0;
-    padding: 24px 16px 48px;
-    background: #e4e0da url("images/crumpled-paper.jpg") center top / 100% auto repeat-y;
-    color: #2c2a28;
-    font-size: 1.35rem;
-    line-height: 1.5;
-  }
-
-  body, h1, h2, h3, nav, button, input, textarea, select {
-    font-family: "Caveat", cursive;
-  }
-
-  body > header,
-  body > main {
-    width: 100%;
-    max-width: 900px;
-    margin-inline: auto;
-  }
-
-  body > header {
-    text-align: center;
-  }
-
-  header h1 {
-    margin: 0 auto;
-    font-size: clamp(2.75rem, 7vw, 4.5rem);
-    line-height: 1.1;
-  }
-
-  nav {
-    font-size: 1.2rem;
-  }
-
-  nav a {
-    color: #51464f;
-  }
-
-  #brush-sketch {
-    max-width: 100%;
-    margin: 2rem auto;
-  }
-
-  #brush-sketch canvas {
-    display: block;
-    max-width: 100%;
-    height: auto !important;
-    margin-inline: auto;
-  }
-
-  body > main > section {
-    max-width: 720px;
-    margin-inline: auto;
-  }
-
-  main img {
-    display: block;
-    width: min(100%, 280px);
-    height: auto;
-    margin: 1.5rem auto;
-  }
-
-  #page-doodles {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-</style>
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Elisa's Canvas</title>
+  <title>About | Elisa's Canvas</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Elisa's Canvas</h1>
-    <p>Some journal doodle about me learning drawing</p>
-
-    <nav aria-label="Page sections">
-      <a href="#about">About</a> |
-      <a href="#journal">Journal</a> |
-      <a href="#Try to copy">Try to copy</a> |
-      <a href="#After words">After words</a> |
+  <header class="site-header">
+    <p class="site-title"><a href="index.html">Elisa's Canvas</a></p>
+    <p class="site-subtitle">Some journal doodle about me learning drawing</p>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">About</a>
+      <a href="journal.html">Journal</a>
+      <a href="try-to-copy.html">Try to Copy</a>
+      <a href="after-words.html">After Words</a>
     </nav>
   </header>
 
-  <main>
-
-    <section id="about">
-      <h2>About</h2>
+  <main class="about-layout" id="about">
+    <section class="about-note" aria-labelledby="about-heading">
+      <h1 id="about-heading">About</h1>
       <p>
         I used to be the kid who was talented in drawing, at least I thought so.
-        Then I went to a room full of kids who could draw. 
+        Then I went to a room full of kids who could draw.
         I was often being compared to others. Others that are talented,
         others that can draw the same object 100 times better than me.
         I started off great but, the more I practice, I can feel that,
         no harder how I try, I just can't be as great as others.
+      </p>
+      <p>
         I tried, I failed; I wanted to give up, but I convince myself to keep trying.
         Harder and harder.
-        But this is not a fairy tale, I didn't win or lose. 
+        But this is not a fairy tale, I didn't win or lose.
+      </p>
+      <p>
         I stopped walk into the room. But I somehow continued to draw even not in that room.
         I am not feeling sad for myself. Efforts definitely do something for me,
-        Years later, I start to miss that time when I can still enjoying paying efforts, 
+        Years later, I start to miss that time when I can still enjoying paying efforts,
         expecting for perfection.
+      </p>
+      <p class="about-links">
+        <a href="journal.html#week-1">Start with Week 1 →</a>
+        <a href="try-to-copy.html">Try the drawing exercise →</a>
       </p>
     </section>
 
-    <section id="journal">
-      <h2>Journal</h2>
-
-      <article>
-        <h3>Week 1: I started DRAWING!</h3>
-        <p>
-          I just got in middle school last week. I'm a grown person now!
-          I want to fit in!
-          I want to be someone great!
-          I want to be at least be good at something... something that really makes me 
-          stand out from other people...
-          I also want to be a person that is good at something.
-          My best friend (so far) is really good at drawing.
-          Other people usually gather to see her drawing during break.
-          I also wanted to learn drawing. I want to be like her.
-          Or it could be because I also love anime?
-          I know I probably am not be good at this. 
-          I still remember the art classes in elementary school,
-          but I really, really want to try.
-          Just for once. 
-          I want to be someone great.
-        </p>
-      </article>
-      <article>
-<h3> Progress of the Week </h3>
-  <img src="images/cube.png" alt="an image of a simple cube sketch">
-  </article>
-
-
-      <article>
-        <h3>Week 2: THE Room</h3>
-        <p>
-          I walk into the classroom. 
-          It was a small room. I saw a lot of young kids, around age of 10, sitting all around the room drawing.
-          Walking in, there is another space with easels and drawing board.
-          I won't fit in, and I know that.
-          But I stayed.
-          I met my teacher for the first time. She also young, with oil paints on her pants and
-          pencil stains on her hand.
-          She saw me, but she didn't smile at me. She just told me to find a seat.
-          Fortunately, I find a seat in the corner.
-          The teacher told me that, I must learn sketching at the same time I am learning anime.
-          "Learning how lighting work is important", she said.
-          Since it is my first time here, she tells me I can draw anything I want. 
-          I draw my favorite character from my favorite game.
-          I copied from images online, but it just, looks different.
-          I have no idea why that is. It should be good as I put every line in place.
-          But how am I supposed to know when it is in place?
-          I spent 3 hours in the room. I was just trying to get it right,
-          But I just have no idea how I can do that.
-          Maybe I will find a way in the future. The more time I spend on this, I should do better.
-        </p>
-      </article>
-
-<article>
-<h3> Progress of the Week </h3>
-  </article>
-      <img src="images/fiona.jpg" alt="a sketch of a character wip">
-
-      <article>
-        <h3>Week 5: Another Afternoon</h3>
-        <p>
-          I started my journey in the drawing room every week.
-          I usually spent hours at the studio. 
-          While I was drawing, I could
-          concentrate completely on the paper in front of me. 
-          I wouldn't notice anyone entering the room when I am really focused.
-          I am still copying drawings. The teacher said that I have to see how others draw,
-          in order to create drawing that is unique to me.
-          Then I'd look up and see everyone else's work. 
-          Kids that are much younger than me can draw a lot better than me.
-          I sometimes look around while I was drawing.
-          I saw others' work. 
-          I want to be like that. I don't know how long would that take.
-          I kept waiting for someone, or myself, to notice that I'd gotten better. I couldn't
-          see much of a difference myself.
-          Someday, someone will notice.
-          I believed.
-        </p>
-      </article>
-    </section>
-
-  <article>
-    <h3> Progress of the Week </h3>
-  </article>
-    <img src="images/onigiri.jpg" alt="a sketch of a character in Onmyoji">
-
-    <h3>Week 6: Drawing with friend</h3>
-        <p>
-          Today after class, I talked to my best friend that I just started drawing.
-          She was so happy.
-          I can see a sudden blink in her eyes.
-          She says she want to go with me.
-          She says she loves drawing, and she has been looking for drawing with me.
-          There is no reason to turn her down.
-          But, when we arrived to the drawing room,
-          at the time we both started, I can tell the difference.
-          While I was still struggling to draw a straight line, 
-          she already have completed a shape of a cylinder.
-          When I finally built a deformed shape of cylinder,
-          she has already started shading.
-          Not only she was faster, she was also better.
-          Her lines are so crisp, her shading are just,
-          "elegant", and that would be the only word that comes up in my mind when watching that.
-          I don't know. 
-          At that time, the teacher pat on my shoulder.
-          "Look at her drawing. Can you see the difference?"
-          I stunned.
-          I can definitely see the difference, and that's why I have been struggling.
-          I was speechless.
-          I can't remember what happened. I finished the drawing in a dazzling light of afternoon sunlight.
-          Or it could just be me feeling dizzy.
-          At that time, I can't bear looking my own drawing even one more second.
-          I teared it into two parts, then four, then eight...
-          When I finally realize what I was doing,
-          I see a pile of paper pieces, lying in the trash can quietly.
-        </p>
-      </article>
-    </section>
-
-    <article>
-    <h3> Progress of the Week </h3>
-    None, and never ever.
-    </article>
-    </section>
-
-    <article>
-        <h3>Week 12: MY Drawing</h3>
-        <p>
-         I don't know what I can do with drawing now.
-         I feel like I am just struggling so much.
-         Maybe the teacher is just lying all the time.
-         Even if I can draw sketch, I just cannot see any improvement.
-         I try to step out of the given frame. 
-         I don't want to copying from any others.
-         I am just thirsty for having something for my own.
-         My best friend is going to turn 15 next week.
-         I have a drawing for her as a gift.
-         I didn't use paper and pencil, as I usually do in the drawing room.
-         I draw the whole thing on my phone with my finger.
-         It took me nearly a week to finish it.
-         I have to use all the time during breaks on my phone, just to finish it.
-         Well...I don't even know if I like it,
-         but there is nothing better that I can give her.
-         I hope she likes it..
-        </p>
-      </article>
-    </section>
-
-    <article>
-    <h3> Progress of the Week </h3>
-  </article>
-    <img src="images/miko.jpg" alt="a sketch of a my best friend">
-
-    <article>
-        <h3>Week 23: Progress...?</h3>
-        <p>
-         I forgot how everything started.
-         I still feel like I'm behind everyone else in the room.
-         I can draw some sketches now. 
-         I no longer only draw plaster objects now. 
-         The teacher allows me to draw something more complicated.
-         Starting this week, I am gonna draw the first two tomatoes in my life.
-         It feels different with staring at plaster objects.
-         It feels like I can finally draw something that I actually see in my daily life.
-         I feel like I touch the edge of drawing.
-         I started wanting to put everything on the canvas.
-         I want to start staring, observing, sketching everything I see, I touch, I feel. 
-        </p>
-      </article>
-    </section>
-
-    <article>
-    <h3> Progress of the Week </h3>
-  <img src="images/tomato WIP.jpg" alt="an image of a tomato sketch in progress">
-  </article>
-
-     <article>
-        <h3>Week 24: Finishing</h3>
-        <p>
-         I finally spent some time and I finally finished with the tomatoes.
-         It was torturing to just stare at two tomatoes.
-         I hated it. I hated it when I can only paint things in black and white.
-         And at the same time, even tough drawing in black and white sounds easy,
-         but it is actually not. 
-         It's boring.
-         I spent the later half of the class starting on sketching another anime.
-         And,
-         I think I see the difference.
-         I feel like the pens are more "obeying" this time.
-         For the first time in my life, when I finally look up from hours and hours of focusing and working,
-         when I can't even feel that my back has been hurting for a while.
-         I finished the sketch of this.
-         For the first time, I am actually happy with how it looks.
-         The teacher sees it. And, for the first time, she compliments me.
-         "Good job."
-        </p>
-      </article>
-    </section>
-
-<article>
-    <h3> Progress of the Week </h3>
-  <img src="images/tomatoes.jpg" alt="an image of tomatoes sketch finished">
-  <img src="images/Lohan.jpg" alt="an image of Kishibei Lohan">
-  </article>
-
-  <article>
-        <h3>Week ?: Fading Away</h3>
-        <p>
-         I can't remember when was the last time I went to that room.
-         I've been away from the whole thing for a while.
-         I got more other things to do now. 
-         I just graduated from middle school.
-         But looking back, can I really say that I gave up?
-         No, and never.
-         I will make progresses, but in my own way.
-         I will keep moving.
-         Just because I have already began to love drawing,
-         seeing it as a part of me, of my life.
-         The memory might faded away, but this experience will imprint inside me.
-        </p>
-      </article>
-    </section>
-
-  <section id="try-to-copy">
-      <h2>Try to Copy!</h2>
-      <div id="brush-sketch"></div>
-    </section>
+    <figure class="about-sketch taped-sketch">
+      <img src="images/cube.png" alt="Elisa's pencil sketch of a cube" width="1500" height="1500">
+      <figcaption><a href="journal.html#week-1">From Week 1</a></figcaption>
+    </figure>
   </main>
 
-  <script src="p5.js"></script>
-  <script src="sketch.js"></script>
+  <canvas id="page-doodles" aria-hidden="true"></canvas>
+  <script src="doodles.js" defer></script>
 </body>
 </html>
-<p>
-
- <section id="Web ring">
- <h2> After words </h2>
- <article>
-<p>
-My story is not ending here. I will keep updating this as a place for myself.
-Hope you guys have fun watching this.
-
-<canvas id="page-doodles" aria-hidden="true"></canvas>
-
-<script>
-  (() => {
-    const canvas = document.getElementById("page-doodles");
-    const ctx = canvas.getContext("2d");
-    const strokes = [];
-    const colors = [
-  "#d64545", 
-  "#e77c30", 
-  "#d8ad25", 
-  "#499951", 
-  "#219ca4", 
-  "#426cc4", 
-  "#894eb5", 
-  "#222222"  
-];
-    let activeStroke = null;
-    let needsRender = false;
-
-    function render() {
-      needsRender = false;
-
-      const scale = window.devicePixelRatio || 1;
-      const width = Math.round(canvas.clientWidth * scale);
-      const height = Math.round(canvas.clientHeight * scale);
-
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
-      ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
-      ctx.translate(-window.scrollX, -window.scrollY);
-
-      ctx.lineWidth = 2;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-
-      for (const { points, color } of strokes) {
-  if (points.length < 2) continue;
-  ctx.strokeStyle = color;
-
-        ctx.beginPath();
-        ctx.moveTo(points[0].x, points[0].y);
-
-        for (const point of points.slice(1)) {
-          ctx.lineTo(point.x, point.y);
-        }
-
-        ctx.stroke();
-      }
-    }
-
-    function requestRender() {
-      if (needsRender) return;
-      needsRender = true;
-      requestAnimationFrame(render);
-    }
-
-    window.addEventListener("pointerdown", (event) => {
-      if (
-        activeStroke ||
-        event.button !== 0 ||
-        event.pointerType === "touch" ||
-        event.target.closest(
-          "#brush-sketch, a, button, input, textarea, select, [contenteditable]"
-        )
-      ) return;
-
-      activeStroke = {
-  pointerId: event.pointerId,
-  color: colors[strokes.length % colors.length],
-  points: [{ x: event.pageX, y: event.pageY }]
-};
-
-      strokes.push(activeStroke);
-    });
-
-    window.addEventListener("pointermove", (event) => {
-      if (event.pointerId !== activeStroke?.pointerId) return;
-
-      activeStroke.points.push({ x: event.pageX, y: event.pageY });
-      requestRender();
-    });
-
-    function finishStroke(event) {
-      if (event.pointerId !== activeStroke?.pointerId) return;
-
-      if (activeStroke.points.length === 1) strokes.pop();
-      activeStroke = null;
-    }
-
-    window.addEventListener("pointerup", finishStroke);
-    window.addEventListener("pointercancel", finishStroke);
-    window.addEventListener("blur", () => { activeStroke = null; });
-    window.addEventListener("scroll", requestRender, { passive: true });
-    window.addEventListener("resize", requestRender);
-
-    for (const eventName of ["selectstart", "dragstart"]) {
-      document.addEventListener(eventName, (event) => {
-        if (activeStroke) event.preventDefault();
-      });
-    }
-
-    requestRender();
-  })();
-</script>
 
